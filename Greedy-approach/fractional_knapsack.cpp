@@ -76,7 +76,7 @@ float fractional_knapsack ()
     float totalProfit = 0.0;
     int remain = cap;
 
-    for (int i = 0; i < n; i++)
+    for (int i = 0; i < n && remain > 0; i++)
     {
         if (remain >= w[i])
         {
@@ -89,7 +89,6 @@ float fractional_knapsack ()
             totalProfit += v[i]*fraction;
             remain = 0;
         }
-
     }
     
     return totalProfit;
@@ -97,14 +96,14 @@ float fractional_knapsack ()
 
 void solve (int tc)
 {
-    cin >> n;
+    cin >> n >> cap;
     v.resize(n), w.resize(n);
     for (int i = 0; i < n; i++)
     {
         cin >> w[i] >> v[i];
     }
     
-
+    cout << fixed << setprecision(2);
     cout << fractional_knapsack() << endl;
 }
 
